@@ -1,0 +1,5 @@
+---
+redhat_pkg:
+  - nagios
+  - epel-release
+

@@ -1,0 +1,14 @@
+---
+- name: install mariadb
+  yum:
+    name:
+      - mariadb-server
+    state: latest
+  when: ansible_os_family == "RedHat"
+
+- name: configure mariadb
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+  when: ansible_os_family == "RedHat"

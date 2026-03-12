@@ -1,0 +1,45 @@
+---
+- name: install java
+  apt:
+    name: openjdk-17-jdk
+    state: latest
+  when: ansible_os_family == "Debian"
+
+- name: install elastic search
+  apt:
+    name: elasticsearch
+    state: latest
+  when: ansible_os_family == "Debian"
+
+- name: install logstash
+  apt:
+    name: logstash
+    state: latest
+  when: ansible_os_family == "Debian"
+
+- name: install kibana
+  apt:
+    name: kibana
+    state: latest
+  when: ansible_os_family == "Debian"
+
+- name: configure elastic search
+  service:
+    name: elasticsearch
+    state: started
+    enabled: yes
+  when: ansible_os_family == "Debian"
+
+- name: configure logstash
+  service:
+    name: logstash
+    state: started
+    enabled: yes
+  when: ansible_os_family == "Debian"
+
+- name: configure kibana
+  service:
+    name: kibana
+    state: started
+    enabled: yes
+  when: ansible_os_family == "Debian"

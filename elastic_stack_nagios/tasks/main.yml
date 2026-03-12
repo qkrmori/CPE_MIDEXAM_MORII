@@ -1,0 +1,19 @@
+---
+- name: install nagios
+  yum:
+    name: nagios
+    state: latest
+  when: ansible_os_family == "RedHat"
+
+- name: install epel-release
+  yum:
+    name: epel-release
+    state: latest
+  when: ansible_os_family == "RedHat"
+
+- name: configure nagios
+  service:
+    name: nagios
+    state: started
+    enabled: yes
+  when: ansible_os_family == "RedHat"

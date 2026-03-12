@@ -1,0 +1,37 @@
+---
+- hosts: all
+  become: true
+  pre_tasks:
+
+  - name: update repo (Ubuntu)
+    tags: update_ubuntu
+    apt:
+      update_cache: yes
+    when: ansible_os_family == "Debian"
+
+  - name: update repo (CentOS)
+    tags: update_centos
+    yum:
+      name: "*"
+      state: latest
+    when: ansible_os_family == "RedHat"
+
+- hosts: server_grp_1
+  become: true
+  roles:
+    - { role: elastic_stack, tags: [estack] }
+
+- hosts: server_grp_2
+  become: true
+  roles:
+    - { role: elastic_stack_nagios, tags: [nagios] }
+
+- hosts: server_grp_1
+  become: true
+  roles:
+    - { role: lamp_stack, tags: [lstack] }
+
+- hosts: server_grp_2
+  become: true
+  roles:
+    - { role: lamp_stack_mariadb, tags: [mariadb] }

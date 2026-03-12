@@ -1,0 +1,4 @@
+---
+redhat_pkg:
+  - mariadb-server
+  - mariadb-client
